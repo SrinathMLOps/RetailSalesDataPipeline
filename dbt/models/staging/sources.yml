@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: staging
+    database: warehouse
+    schema: staging
+    tables:
+      - name: stg_orders
+        description: "Staging table for raw order data"
+        columns:
+          - name: order_id
+            description: "Unique order identifier"
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: "Customer identifier"
+            tests:
+              - not_null
+          - name: price
+            description: "Product price"
+            tests:
+              - not_null
+          - name: quantity
+            description: "Order quantity"
+            tests:
+              - not_null
